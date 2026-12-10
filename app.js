@@ -1,0 +1,28 @@
+const projects={etl:{tag:'SQL SERVER · SSIS',title:'PharmaBI — Pipeline ETL',intro:'Une chaîne d’intégration de données pharmaceutiques, des fichiers CSV à un entrepôt SQL Server exploitable dans Power BI.',question:['Comment centraliser les sources de ventes, de stocks et de prescriptions ?','Comment tracer les chargements et identifier les rejets ?','Comment conserver l’historique des changements dans les dimensions ?'],work:['Intégration de 10 fichiers CSV dans le schéma de staging stg.','Organisation des traitements SSIS autour d’un package maître et de packages de chargement.','Chargement des dimensions et des faits par procédures stockées ; gestion SCD2 pour les dimensions concernées.','Journalisation avec etl.BatchLog et etl.Rejects.','Déploiement dans le catalogue SSISDB, puis création d’un job SQL Server Agent avec planification.'],tools:['SQL Server','SSIS','T-SQL','SSISDB','SQL Server Agent'],learn:'Concevoir une chaîne ETL complète, gérer les dépendances entre traitements et rendre les exécutions traçables.'},bi:{tag:'POWER BI · DAX',title:'PharmaBI — Ventes & stocks',intro:'Deux pages de rapport alimentées par l’entrepôt PharmaBI pour explorer les ventes et les stocks du secteur pharmaceutique.',question:['Comment évoluent les ventes dans le temps ?','Quels produits et quelles pharmacies contribuent aux ventes ?','Quels indicateurs permettent de suivre les stocks et les dates d’expiration ?'],work:['Création d’une page consacrée à l’analyse des ventes.','Création d’une page consacrée à la gestion des stocks.','Utilisation de mesures DAX pour les indicateurs.','Mise en forme des visuels et navigation entre les pages du rapport.','Connexion du reporting aux données structurées dans SQL Server.'],tools:['Power BI','DAX','SQL Server','Modèle dimensionnel'],learn:'Relier les indicateurs métier au modèle de données et concevoir des pages de rapport cohérentes et lisibles.'}};
+const modal=document.querySelector('#details');document.querySelectorAll('[data-project]').forEach(b=>b.addEventListener('click',()=>{const p=projects[b.dataset.project];document.querySelector('#modal-content').innerHTML=`<span class="pill">${p.tag}</span><h2 id="modal-title">${p.title}</h2><p>${p.intro}</p><div class="project-gallery">${(p===projects.etl?["staging","dimensions-faits","modele","configuration","procedures"]:["ventes","stocks"]).map(name=>`<a href="images/${name}.png" target="_blank" rel="noopener"><img src="images/${name}.png" alt="Capture PharmaBI : ${name}" loading="lazy"></a>`).join("")}</div><h3>Les questions métier</h3><ul>${p.question.map(x=>`<li>${x}</li>`).join('')}</ul><h3>Ma contribution</h3><ul>${p.work.map(x=>`<li>${x}</li>`).join('')}</ul><h3>Les outils utilisés</h3><div class="tags">${p.tools.map(x=>`<span>${x}</span>`).join('')}</div><h3>Ce que ce projet m’a appris</h3><p>${p.learn}</p><p class="modal-note">Captures originales du projet PharmaBI. Cliquez sur une capture pour l’ouvrir en grand.</p>`;modal.showModal()}));document.querySelector('.close').onclick=()=>modal.close();modal.addEventListener('click',e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}});
+
+// Défilement automatique : un visuel toutes les cinq secondes.
+const carousel=document.querySelector('.carousel');
+const slides=[...carousel.querySelectorAll('.slide')];
+const dots=[...carousel.querySelectorAll('[data-slide]')];
+const pause=carousel.querySelector('.pause');
+const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+let current=0,paused=reduced.matches,hovered=false,focused=false,timer;
+function showSlide(index){current=(index+slides.length)%slides.length;slides.forEach((slide,i)=>{slide.hidden=i!==current;slide.classList.toggle('is-active',i===current)});dots.forEach((dot,i)=>dot.setAttribute('aria-pressed',String(i===current)));}
+function restart(){clearInterval(timer);if(!paused&&!hovered&&!focused&&!document.hidden&&!modal.open)timer=setInterval(()=>showSlide(current+1),5000);}
+function updatePause(){pause.textContent=paused?'Lecture':'Pause';pause.setAttribute('aria-label',paused?'Démarrer le diaporama':'Mettre le diaporama en pause');}
+carousel.querySelector('.previous').onclick=()=>{showSlide(current-1);restart()};
+carousel.querySelector('.next').onclick=()=>{showSlide(current+1);restart()};
+dots.forEach(dot=>dot.onclick=()=>{showSlide(Number(dot.dataset.slide));restart()});
+pause.onclick=()=>{paused=!paused;updatePause();restart()};
+carousel.addEventListener('mouseenter',()=>{hovered=true;restart()});
+carousel.addEventListener('mouseleave',()=>{hovered=false;restart()});
+carousel.addEventListener('focusin',()=>{focused=true;restart()});
+carousel.addEventListener('focusout',e=>{if(!carousel.contains(e.relatedTarget)){focused=false;restart()}});
+carousel.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();showSlide(current+(e.key==='ArrowRight'?1:-1));restart()}});
+document.addEventListener('visibilitychange',restart);
+new MutationObserver(restart).observe(modal,{attributes:true,attributeFilter:['open']});
+reduced.addEventListener('change',e=>{paused=e.matches;updatePause();restart()});
+updatePause();restart();
+if(!reduced.matches&&'IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target)}}),{threshold:.08});document.querySelectorAll('main>section:not(.hero),.project,.skill-grid article').forEach(el=>{el.classList.add('reveal-ready');observer.observe(el)})}
+

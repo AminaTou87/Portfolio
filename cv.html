@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>CV — Amina Touhami</title>
+    <style>
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            font: 16px/1.7 Arial, sans-serif;
+            margin: 0;
+            color: #20304a;
+            background: #eaf1f8
+        }
+
+        .controls {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            max-width: 1000px;
+            margin: 28px auto;
+            padding: 0 25px;
+            align-items: center
+        }
+
+        .controls a,
+        .controls button {
+            font: 600 14px Arial;
+            padding: 13px 17px;
+            border-radius: 7px;
+            border: 1px solid #7190b0;
+            cursor: pointer;
+            background: white;
+            color: #163e6c;
+            text-decoration: none
+        }
+
+        .controls .download {
+            background: #f6bdd5;
+            color: #192a43;
+            border-color: #f6bdd5
+        }
+
+        .paper {
+            max-width: 950px;
+            margin: 0 auto 50px;
+            padding: 55px 60px;
+            background: white;
+            box-shadow: 0 12px 45px #14304e14;
+            border-top: 7px solid #224f82
+        }
+
+        .cv-header {
+            display: flex;
+            justify-content: space-between;
+            gap: 25px;
+            border-bottom: 1px solid #b4c6da;
+            padding-bottom: 25px
+        }
+
+        .cv-header h1 {
+            font-size: 34px;
+            line-height: 1.2;
+            color: #183f6b;
+            margin: 0 0 12px
+        }
+
+        .cv-header .role {
+            font-size: 20px;
+            margin: 0 0 15px
+        }
+
+        .cv-header p {
+            margin: 5px 0;
+            font-size: 14px
+        }
+
+        .cv-header img {
+            width: 130px;
+            height: auto;
+            align-self: flex-start;
+            border-radius: 12px
+        }
+
+        a {
+            color: #215586;
+            overflow-wrap: anywhere
+        }
+
+        h2 {
+            font-size: 21px;
+            color: #173f6c;
+            border-bottom: 1px solid #c5d4e4;
+            padding-bottom: 7px;
+            margin: 33px 0 17px
+        }
+
+        h3 {
+            font-size: 16px;
+            color: #223e60;
+            margin: 20px 0 6px
+        }
+
+        .dated {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px
+        }
+
+        .dated span:last-child {
+            white-space: nowrap;
+            font-size: 14px;
+            font-weight: 400
+        }
+
+        p {
+            margin: 0 0 12px
+        }
+
+        ul {
+            padding-left: 22px;
+            margin-top: 10px
+        }
+
+        li {
+            margin-bottom: 9px
+        }
+
+        .source-note {
+            font-size: 12px;
+            color: #627086;
+            margin-top: 28px
+        }
+
+        @media(max-width:600px) {
+            .paper {
+                padding: 28px 22px;
+                margin: 0 12px 30px
+            }
+
+            .controls {
+                padding: 0 15px;
+                margin: 20px auto
+            }
+
+            .controls a,
+            .controls button {
+                font-size: 12px;
+                padding: 12px
+            }
+
+            .cv-header {
+                gap: 15px
+            }
+
+            .cv-header h1 {
+                font-size: 26px
+            }
+
+            .cv-header img {
+                width: 90px
+            }
+
+            .cv-header .role {
+                font-size: 17px
+            }
+
+            .cv-header p {
+                font-size: 12px
+            }
+
+            body {
+                font-size: 15px
+            }
+
+            .dated {
+                display: block
+            }
+
+            .dated span:last-child {
+                display: block
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+                font-size: 11px;
+                line-height: 1.45
+            }
+
+            .controls,
+            .source-note {
+                display: none
+            }
+
+            .paper {
+                box-shadow: none;
+                margin: 0;
+                padding: 15px 25px;
+                border-top: 4px solid #224f82;
+                max-width: none
+            }
+
+            .cv-header h1 {
+                font-size: 27px
+            }
+
+            .cv-header img {
+                width: 95px
+            }
+
+            .cv-header .role {
+                font-size: 16px
+            }
+
+            .cv-header p {
+                font-size: 10px
+            }
+
+            h2 {
+                font-size: 17px;
+                margin-top: 22px;
+                break-after: avoid
+            }
+
+            h3 {
+                font-size: 13px;
+                break-after: avoid
+            }
+
+            .dated span:last-child {
+                font-size: 11px
+            }
+
+            li {
+                margin-bottom: 5px
+            }
+
+            p {
+                margin-bottom: 7px
+            }
+
+            a {
+                color: inherit;
+                text-decoration: none
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="controls">
+        <a href="index.html">Retour au portfolio</a>
+        <a class="download" href="documents/CV_Amina_Touhami_BI.docx" download>Télécharger mon CV Word</a>
+        <button type="button" onclick="window.print()">Imprimer / Enregistrer en PDF</button>
+    </div>
+    <main class="paper">
+        <header class="cv-header">
+            <div>
+                <h1>Amina Touhami</h1>
+                <p class="role">Développeuse BI &amp; Power BI</p>
+                <p>Montréal, Québec, Canada</p>
+                <p><a href="https://www.linkedin.com/in/amina-touhami" target="_blank"
+                        rel="noopener">linkedin.com/in/amina-touhami</a></p>
+            </div>
+        </header>
+        <h2>Profil professionnel</h2>
+        <p>Professionnelle en informatique avec plus de 3 ans d&#x27;expérience en développement logiciel, analyse de
+            données et administration ERP, en transition vers le développement BI. Expérience concrète de 2 ans avec
+            SSRS et SQL Server 2014, incluant la création de rapports complexes via procédures stockées. Compétences
+            pratiques acquises en modélisation dimensionnelle (approche Kimball), développement de pipelines ETL avec
+            SSIS, modélisation tabulaire avec SSAS, analyse de données en Python et création de tableaux de bord Power
+            BI dans le cadre de l&#x27;AEC en intelligence d&#x27;affaires et analytique au Collège Bois-de-Boulogne
+            (Montréal). Esprit analytique, rigueur et autodidacte, avec une forte capacité d&#x27;apprentissage et
+            d&#x27;adaptation.</p>
+        <h2>Projet — PharmaBI</h2>
+        <p>Projet de fin d’études : chaîne de Business Intelligence dans le secteur pharmaceutique.</p>
+        <ul>
+            <li>Intégration de 10 sources CSV dans un staging SQL Server avec SSIS.</li>
+            <li>Construction d’un entrepôt dimensionnel : dimensions et faits de ventes, de stocks et de prescriptions.
+            </li>
+            <li>Développement de procédures stockées et journalisation des traitements ETL.</li>
+            <li>Gestion de l’historisation SCD2 sur les dimensions concernées.</li>
+            <li>Déploiement dans SSISDB et automatisation via SQL Server Agent.</li>
+            <li>Création de deux pages Power BI pour les ventes et les stocks, avec mesures DAX.</li>
+        </ul>
+        <h2>Connaissances informatiques</h2>
+        <ul>
+            <li>Environnement BI : SQL Server (2014, 2022), SSIS, SSAS, SSRS, Power BI Desktop, Power BI Service</li>
+            <li>Reporting &amp; ETL : SSRS (2 ans d&#x27;expérience), Crystal Reports, SSIS, procédures stockées SQL
+                Server</li>
+            <li>Modélisation dimensionnelle : En étoile, en flocon de neige, en constellation</li>
+            <li>Power BI : Power Query (M), DAX, connexion SSAS, Excel, SQL Server</li>
+            <li>Systèmes ERP : ERP Local, ERP &#x27;Accipiens&#x27;, ERP &#x27;QAD&#x27;</li>
+            <li>Langages &amp; outils : Python (PyCharm, IDLE), VB.NET, C#, HTML, CSS, JavaScript</li>
+            <li>Logiciels: Visual Studio 2022, Visual Code, Microsoft 365, Adobe InDesign CS6, Adobe Photoshop CC</li>
+        </ul>
+        <h2>Compétences et réalisations</h2>
+        <h3>Projets académiques (Collège Bois-de-Boulogne)</h3>
+        <ul>
+            <li>Conception et implémentation d&#x27;un datawarehouse et d&#x27;un datamart sous SQL Server :
+                modélisation dimensionnelle (schéma en étoile), création des tables de faits et de dimensions,
+                chargement via pipelines ETL.</li>
+            <li>Développement de pipelines ETL complets avec SSIS : extraction, transformation et chargement depuis
+                plusieurs sources vers une staging area et un entrepôt de données.</li>
+            <li>Analyse et nettoyage de données malformées à partir de fichiers CSV en Python : traitement des valeurs
+                manquantes, correction des formats et validation des données.</li>
+            <li>Implémentation d&#x27;une solution SSAS tabulaire complète incluant : colonnes calculées, mesures DAX,
+                hiérarchies de navigation, indicateurs de performance clés (KPI), rôles de sécurité et traductions ;
+                solution testée et validée via des visualisations sur Power BI et Excel.</li>
+            <li>Création de rapports et tableaux de bord Power BI à partir de différentes sources : fichiers Excel,
+                couche sémantique SSAS et staging area SQL Server.</li>
+            <li>Projet PFE (PharmaBI) : développement d’une solution décisionnelle de bout en bout permettant d’intégrer
+                les données pharmaceutiques, de les organiser dans un entrepôt de données et de les analyser dans Power
+                BI.</li>
+        </ul>
+        <h3>Analyse de données et reporting</h3>
+        <ul>
+            <li>Modéliser, créer et maintenir les bases de données OLAP.</li>
+            <li>Développer et maintenir les pipelines ETL en SQL Server 2022 et SSIS : extraction, transformation et
+                chargement depuis plusieurs sources.</li>
+            <li>Concevoir des modèles tabulaires avec SSAS et les exploiter comme couche sémantique dans Power BI.</li>
+            <li>Créer et publier des tableaux de bord interactifs dans Power BI Service à partir de diverses sources de
+                données.</li>
+            <li>Modéliser les données en fonction des indicateurs de performance (KPI) et créer des mesures avancées
+                avec le langage DAX.</li>
+            <li>Concevoir et développer des rapports complexes avec SSRS en utilisant des procédures stockées SQL Server
+                pour l&#x27;optimisation des performances (2 ans d&#x27;expérience sous SQL Server 2014).</li>
+            <li>Analyser et optimiser les requêtes SQL pour les services Engagement, Opérationnel et Commercial.</li>
+            <li>Créer et valider des fichiers FATCA (phases de test et production).</li>
+        </ul>
+        <h3>Développement logiciel et paramétrage</h3>
+        <ul>
+            <li>Développer des modules ERP (gestion des ressources humaines, comptabilité, gestion des
+                approvisionnements).</li>
+            <li>Concevoir, développer, tester et maintenir des applications logicielles en VB.NET.</li>
+            <li>Paramétrer les ERP : Portugais &#x27;Accipiens&#x27; et Américain &#x27;QAD&#x27;.</li>
+            <li>Assister les utilisateurs en tant que support technique et résoudre les incidents de gestion ERP.</li>
+            <li>Charger et mettre à jour des contenus (articles de journal) via CMS WordPress.</li>
+        </ul>
+        <h2>Expérience professionnelle</h2>
+        <h3 class="dated"><span>Développeuse BI</span><span>2026</span></h3>
+        <p>LB Technologie, Montréal</p>
+        <h3 class="dated"><span>Administrateur ERP</span><span>2022</span></h3>
+        <p>Grand Lotus, Algérie</p>
+        <h3 class="dated"><span>Webmaster</span><span>2020 – 2022</span></h3>
+        <p>Freelance (La presse), Algérie</p>
+        <h3 class="dated"><span>Ingénieure d&#x27;applications en Informatique</span><span>2018 – 2020</span></h3>
+        <p>IJAR LEASING Algérie (ILA), Algérie</p>
+        <h3 class="dated"><span>Webmaster</span><span>2016 – 2018</span></h3>
+        <p>Freelance (La presse), Algérie</p>
+        <h3 class="dated"><span>Développeur Junior</span><span>2014 – 2015</span></h3>
+        <p>Alieco Cote Rouge, Algérie</p>
+        <h3 class="dated"><span>Développeur BI</span><span>2014</span></h3>
+        <p>ATM Mobilis, Algérie</p>
+        <h2>Formation académique</h2>
+        <h3 class="dated"><span>AEC – Spécialiste en intelligence d&#x27;affaires et analytique </span><span>2026</span>
+        </h3>
+        <p>Collège Bois-de-Boulogne, Montréal, Québec</p>
+        <h3 class="dated"><span>Attestation de réussite : Microsoft Power BI – Création des tableaux de
+                bord</span><span>2023</span></h3>
+        <p>Collège Bois-de-Boulogne, Montréal, Québec</p>
+        <h3 class="dated"><span>Attestation de réussite : ETL – Extraire des données Microsoft
+                BI</span><span>2023</span></h3>
+        <p>Collège Bois-de-Boulogne, Montréal, Québec</p>
+        <h3 class="dated"><span>Maîtrise en sciences de l&#x27;informatique</span><span>2014</span></h3>
+        <p>Université des sciences et de la technologie Houari Boumediene, Algérie – Évaluation comparative approuvée
+            par le MIFI (2023)</p>
+        <h3 class="dated"><span>Baccalauréat en sciences de l&#x27;informatique</span><span>2012</span></h3>
+        <p>Université des sciences et de la technologie Houari Boumediene, Algérie – Évaluation comparative approuvée
+            par le MIFI (2023)</p>
+        <h2>Objectif professionnel</h2>
+        <p>Développement BI, analyse de données et missions freelance en intégration et reporting.</p>
+        <p class="source-note">Amina Touhami .Portfolio Business Intelligence</p>
+    </main>
+</body>
+
+</html>
